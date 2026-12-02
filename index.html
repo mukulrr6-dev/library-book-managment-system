@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Book Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Library Book Management System</h1>
+      <div class="stats">
+        <div class="stat-card"><span id="stat-titles">0</span><small>Total Titles</small></div>
+        <div class="stat-card"><span id="stat-available">0</span><small>Available Copies</small></div>
+        <div class="stat-card"><span id="stat-issued">0</span><small>Issued Copies</small></div>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Add New Book</h2>
+      <form id="book-form" class="form-grid">
+        <input type="text" id="title" placeholder="Book Title *" required />
+        <input type="text" id="author" placeholder="Author Name *" required />
+        <input type="text" id="isbn" placeholder="ISBN (Unique) *" required />
+        <input type="text" id="genre" placeholder="Genre (e.g. Computer Science)" />
+        <input type="number" id="totalCopies" placeholder="Total Copies *" min="1" value="1" required />
+        <button type="submit" class="btn-primary">Add Book</button>
+      </form>
+      <p id="status-msg" class="status-msg"></p>
+    </section>
+
+    <section class="card">
+      <div class="table-header">
+        <h2>Book Catalog</h2>
+        <input type="text" id="search-input" placeholder="Search by title, author, ISBN, or genre..." />
+      </div>
+      <div id="books-list" class="books-grid"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
