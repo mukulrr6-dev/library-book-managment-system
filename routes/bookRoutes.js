@@ -73,4 +73,13 @@ router.put('/:id/issue', async (req, res) => {
 
 // PUT /api/books/:id/return - Return a copy from a specific borrower record
 router.put('/:id/return', async (req, res) => {
-  try
+  try{
+    const book = await Book.findByIdAndDelete(req.params.id);
+    if (!book) return res.status(404).json({ message: 'Book not found.' });
+    res.json({ message: 'Book deleted successfully.' });
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to delete book', error: error.message });
+  }
+});
+
+module.exports = router;
